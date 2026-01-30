@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h1>ai-log-insight – Day 3</h1>
+<input id="q" placeholder="Search logs semantically..." />
+<button onclick="search()">Search</button>
+<pre id="out"></pre>
+<script>
+async function search(){
+ const text = document.getElementById("q").value;
+ const r = await fetch("http://localhost:8000/logs/semantic-search", {
+   method: "POST",
+   headers: {"Content-Type": "application/json"},
+   body: JSON.stringify({text: text, k: 5})
+ });
+ document.getElementById("out").innerText = JSON.stringify(await r.json(), null, 2);
+}
+</script>
+</body>
+</html>
